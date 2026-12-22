@@ -37,9 +37,3 @@ git push -u origin main
 - **Fotoğraf Güncelleme:** Yeni fotoğrafınızı `assets/img/profile.jpg` olarak kaydedin.
 
 ---
-
-## 3. İletişim Formunu Doğrudan E-posta Gönderecek Şekilde Aktifleştirme (İsteğe Bağlı)
-
-Form şu an ziyaretçinin e-posta uygulamasını hazır dolu taslakla açar. Ziyaretçilerin form üzerinden doğrudan size e-posta göndermesini isterseniz:
-1. [Web3Forms](https://web3forms.com/) adresine girip `34goktan60@gmail.com` ile ücretsiz bir **Access Key** alın (kayıt gerektirmez).
-2. `js/data.js` içindeki `web3formsAccessKey: ""` satırına bu anahtarı yapıştırın ve `git push` yapın.
