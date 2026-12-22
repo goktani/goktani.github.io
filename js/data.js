@@ -37,7 +37,7 @@ window.PORTFOLIO_DATA = {
       contact: "İletişim"
     },
     hero: {
-      badge: "Satış Öncesi (Presales), YZ ve Bilgisayarlı Görü Fırsatlarına Açık",
+      badge: "ODYA Teknoloji · Junior Satış Öncesi Mühendisi",
       greeting: "Merhaba, ben",
       name: "Göktan İren",
       role: "Junior Satış Öncesi Mühendisi | Yapay Zeka & Bilgisayarlı Görü",
@@ -103,7 +103,7 @@ window.PORTFOLIO_DATA = {
       contact: {
         eyebrow: "İLETİŞİM",
         title: "Birlikte Çalışalım",
-        subtitle: "İş fırsatları, teknik iş birlikleri veya projelerim hakkında benimle doğrudan iletişime geçebilirsiniz.",
+        subtitle: "Teknik iş birlikleri, projelerim veya bilgi paylaşımı için benimle doğrudan iletişime geçebilirsiniz.",
         emailLabel: "E-posta Adresi",
         copyBtn: "Kopyala",
         copiedBtn: "Kopyalandı!",
@@ -115,7 +115,7 @@ window.PORTFOLIO_DATA = {
         emailInputLabel: "E-posta Adresiniz",
         emailPlaceholder: "ornek@sirket.com",
         subjectLabel: "Konu",
-        subjectPlaceholder: "İş fırsatı / Proje hakkında",
+        subjectPlaceholder: "Proje / Teknik iş birliği hakkında",
         messageLabel: "Mesajınız",
         messagePlaceholder: "Merhaba Göktan, ...",
         submitBtn: "Mesaj Gönder",
@@ -354,7 +354,7 @@ window.PORTFOLIO_DATA = {
       contact: "Contact"
     },
     hero: {
-      badge: "Open to Presales, AI & Computer Vision Opportunities",
+      badge: "ODYA Technology · Junior Presales Engineer",
       greeting: "Hi, I'm",
       name: "Göktan İren",
       role: "Junior Presales Engineer | AI & Computer Vision",
@@ -420,7 +420,7 @@ window.PORTFOLIO_DATA = {
       contact: {
         eyebrow: "GET IN TOUCH",
         title: "Let's Connect",
-        subtitle: "Feel free to reach out for career opportunities, technical collaborations, or questions about my work.",
+        subtitle: "Feel free to reach out for technical collaborations, networking, or questions about my work.",
         emailLabel: "Email Address",
         copyBtn: "Copy",
         copiedBtn: "Copied!",
@@ -432,7 +432,7 @@ window.PORTFOLIO_DATA = {
         emailInputLabel: "Your Email",
         emailPlaceholder: "you@company.com",
         subjectLabel: "Subject",
-        subjectPlaceholder: "Regarding an opportunity / project",
+        subjectPlaceholder: "Regarding a project / collaboration",
         messageLabel: "Message",
         messagePlaceholder: "Hi Göktan, ...",
         submitBtn: "Send Message",
