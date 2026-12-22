@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Göktan İren | Junior Presales Engineer — AI &amp; Computer Vision</title>
+  <meta name="description" content="Bilgisayar Mühendisi Göktan İren'in kişisel portföyü. Yapay zeka, bilgisayarlı görü, kurumsal video analitik PoC çözümleri, projeler ve teknik yazılar.">
+  <meta name="author" content="Göktan İren">
+  <meta name="theme-color" content="#0b0f19">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://goktani.github.io/">
+  <meta property="og:title" content="Göktan İren | Junior Presales Engineer — AI &amp; Computer Vision">
+  <meta property="og:description" content="Junior Presales Engineer specializing in AI, Computer Vision, enterprise video analytics PoC deployments, and hardware sizing.">
+  <meta property="og:image" content="https://goktani.github.io/assets/img/profile.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Göktan İren | Junior Presales Engineer — AI &amp; Computer Vision">
+  <meta name="twitter:description" content="Portfolio of Göktan İren — AI, Computer Vision, Presales Engineering &amp; Technical Writing.">
+  <meta name="twitter:image" content="https://goktani.github.io/assets/img/profile.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://goktani.github.io/">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio_theme");
+        var theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Göktan İren",
+    "url": "https://goktani.github.io/",
+    "image": "https://goktani.github.io/assets/img/profile.jpg",
+    "email": "mailto:34goktan60@gmail.com",
+    "jobTitle": "Junior Presales Engineer",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Giresun University"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/goktani/",
+      "https://github.com/goktani/",
+      "https://www.kaggle.com/goktani",
+      "https://medium.com/@goktani"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#about">İçeriğe Geç / Skip to content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#about" class="brand" aria-label="Göktan İren">
+        <span class="brand-mark">Gİ</span>
+        <span class="brand-name">Göktan İren</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Ana Menü">
+        <a href="#about" class="nav-link active" data-nav="about">Hakkımda</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Deneyim</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projeler</a>
+        <a href="#skills" class="nav-link" data-nav="skills">Yetenekler</a>
+        <a href="#writing" class="nav-link" data-nav="writing">Yazılar &amp; Sertifikalar</a>
+        <a href="#contact" class="nav-link" data-nav="contact">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Dil Değiştir / Switch Language">
+          <span class="lang-pill" data-lang-opt="tr">TR</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-pill" data-lang-opt="en">EN</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Tema Değiştir / Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menüyü Aç / Open Menu" aria-expanded="false" aria-controls="main-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="about" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="availability-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-badge">Satış Öncesi (Presales), YZ ve Bilgisayarlı Görü Fırsatlarına Açık</span>
+            </div>
+
+            <p class="hero-greeting" id="hero-greeting">Merhaba, ben</p>
+            <h1 class="hero-name" id="hero-name">Göktan İren</h1>
+            <p class="hero-role" id="hero-role">Junior Satış Öncesi Mühendisi | Yapay Zeka &amp; Bilgisayarlı Görü</p>
+            <p class="hero-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="hero-location-text">İstanbul, Türkiye</span>
+            </p>
+
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="hero-cta-row">
+              <div class="cv-btn-group">
+                <a id="primary-cv-btn" href="assets/cv/Goktan-Iren-CV-TR.pdf" download class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span id="primary-cv-text">CV İndir (TR)</span>
+                </a>
+                <a id="alt-cv-btn" href="assets/cv/Goktan-Iren-CV-EN.pdf" download class="btn btn-ghost btn-compact" title="Download alternate language CV">
+                  <span id="alt-cv-text">EN PDF</span>
+                </a>
+              </div>
+
+              <a href="#projects" class="btn btn-secondary" id="hero-projects-btn">
+                <span id="hero-projects-text">Projeleri İncele</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <div class="social-row" aria-label="Sosyal Profiller">
+              <a href="https://www.linkedin.com/in/goktani/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/goktani/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.kaggle.com/goktani" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Kaggle">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+                <span>Kaggle</span>
+              </a>
+              <a href="https://medium.com/@goktani" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Medium">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                <span>Medium</span>
+              </a>
+              <a href="mailto:34goktan60@gmail.com" class="social-chip" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>34goktan60@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="hero-photo-ring">
+              <img src="assets/img/profile.jpg" alt="Göktan İren" class="hero-photo" width="320" height="320" loading="eager">
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights Strip -->
+        <div class="highlights-grid" id="highlights-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="exp-eyebrow">KARİYER &amp; EĞİTİM</span>
+          <h2 class="section-title" id="exp-title">Deneyim &amp; Gönüllülük</h2>
+          <p class="section-subtitle" id="exp-subtitle"></p>
+        </div>
+
+        <div class="exp-layout">
+          <div class="timeline" id="experience-timeline"></div>
+
+          <aside class="edu-sidebar">
+            <div class="card edu-card">
+              <h3 class="card-heading" id="edu-section-title">Eğitim</h3>
+              <div id="education-content"></div>
+            </div>
+
+            <div class="card lang-card">
+              <h3 class="card-heading" id="spoken-lang-title">Dil Yetkinlikleri</h3>
+              <ul class="spoken-lang-list" id="spoken-lang-list"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects + Live GitHub Repos Section -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="proj-eyebrow">SEÇKİN ÇALIŞMALAR</span>
+          <h2 class="section-title" id="proj-title">Öne Çıkan Projeler</h2>
+          <p class="section-subtitle" id="proj-subtitle"></p>
+        </div>
+
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Proje Kategorileri"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <!-- Live GitHub API Subsection -->
+        <div class="github-subsection">
+          <div class="subsection-head">
+            <div>
+              <h3 class="subsection-title" id="gh-title">GitHub'da Son Repolar</h3>
+              <p class="subsection-desc" id="gh-subtitle"></p>
+            </div>
+            <a href="https://github.com/goktani/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-compact">
+              <span>@goktani</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+          <div class="github-grid" id="github-repos-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="skills-eyebrow">TEKNİK YETKİNLİKLER</span>
+          <h2 class="section-title" id="skills-title">Yetenekler &amp; Araç Seti</h2>
+          <p class="section-subtitle" id="skills-subtitle"></p>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Technical Writing (Medium) & Certificates Section -->
+    <section id="writing" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="writing-eyebrow">YAYINLAR &amp; GELİŞİM</span>
+          <h2 class="section-title" id="writing-title">Teknik Yazılar &amp; Sertifikalar</h2>
+          <p class="section-subtitle" id="writing-subtitle"></p>
+        </div>
+
+        <div class="writing-subsection">
+          <div class="subsection-head">
+            <h3 class="subsection-title" id="articles-heading">Medium Seçkisi</h3>
+            <a href="https://medium.com/@goktani" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-compact" id="all-articles-link">
+              <span id="all-articles-text">Tüm Yazıları Gör</span>
+            </a>
+          </div>
+          <div class="articles-grid" id="articles-grid"></div>
+        </div>
+
+        <div class="certs-subsection">
+          <h3 class="subsection-title" id="certs-heading">Sertifikalar &amp; Programlar</h3>
+          <div class="certs-grid" id="certs-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="contact-eyebrow">İLETİŞİM</span>
+          <h2 class="section-title" id="contact-title">Birlikte Çalışalım</h2>
+          <p class="section-subtitle" id="contact-subtitle"></p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info-col">
+            <div class="card email-card">
+              <span class="meta-label" id="contact-email-label">E-posta Adresi</span>
+              <div class="email-copy-row">
+                <a href="mailto:34goktan60@gmail.com" class="email-value">34goktan60@gmail.com</a>
+                <button type="button" class="btn btn-secondary btn-compact" id="copy-email-btn">
+                  <span id="copy-email-text">Kopyala</span>
+                </button>
+              </div>
+              <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="card socials-card">
+              <span class="meta-label" id="contact-socials-title">Platformlar</span>
+              <div class="contact-social-grid">
+                <a href="https://www.linkedin.com/in/goktani/" target="_blank" rel="noopener noreferrer" class="contact-social-item">
+                  <strong>LinkedIn</strong>
+                  <span>/in/goktani</span>
+                </a>
+                <a href="https://github.com/goktani/" target="_blank" rel="noopener noreferrer" class="contact-social-item">
+                  <strong>GitHub</strong>
+                  <span>@goktani</span>
+                </a>
+                <a href="https://www.kaggle.com/goktani" target="_blank" rel="noopener noreferrer" class="contact-social-item">
+                  <strong>Kaggle</strong>
+                  <span>/goktani</span>
+                </a>
+                <a href="https://medium.com/@goktani" target="_blank" rel="noopener noreferrer" class="contact-social-item">
+                  <strong>Medium</strong>
+                  <span>@goktani</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="card contact-form" id="contact-form" novalidate>
+            <h3 class="card-heading" id="form-title">Mesaj Gönder</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sender-name" id="label-name">Adınız Soyadınız</label>
+                <input type="text" id="sender-name" name="name" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="sender-email" id="label-email">E-posta Adresiniz</label>
+                <input type="email" id="sender-email" name="email" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sender-subject" id="label-subject">Konu</label>
+              <input type="text" id="sender-subject" name="subject" required>
+            </div>
+            <div class="form-group">
+              <label for="sender-message" id="label-message">Mesajınız</label>
+              <textarea id="sender-message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">Mesaj Gönder</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark">Gİ</span>
+        <div>
+          <p class="footer-copy">&copy; <span id="footer-year">2026</span> Göktan İren. <span id="footer-rights">Tüm hakları saklıdır.</span></p>
+          <p class="footer-sub" id="footer-built"></p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="assets/cv/Goktan-Iren-CV-TR.pdf" download>CV (TR)</a>
+        <a href="assets/cv/Goktan-Iren-CV-EN.pdf" download>CV (EN)</a>
+        <a href="https://github.com/goktani/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/goktani/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
