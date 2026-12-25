@@ -253,6 +253,8 @@
     // Footer
     setText("footer-rights", t.footer.rights);
     setText("footer-built", t.footer.builtWith);
+
+    renderChatbotLanguage();
   }
 
   function renderProjectFilters() {
@@ -567,6 +569,219 @@
     });
   }
 
+  let previousInteractionId = null;
+  let chatInitialized = false;
+
+  function renderChatbotLanguage() {
+    const cb = DATA[currentLang].chatbot;
+    if (!cb) return;
+
+    const isLive = Boolean((DATA.config.chatbotWorkerUrl || "").trim());
+    setText("chat-fab-label", cb.fabLabel);
+    setText("chat-title", cb.title);
+    setText("chat-subtitle", isLive ? cb.subtitleLive : cb.subtitleLocal);
+
+    const inputEl = document.getElementById("chat-input");
+    if (inputEl) inputEl.placeholder = cb.placeholder;
+
+    const resetBtn = document.getElementById("chat-reset-btn");
+    if (resetBtn) {
+      resetBtn.setAttribute("title", cb.resetLabel);
+      resetBtn.setAttribute("aria-label", cb.resetLabel);
+    }
+    const closeBtn = document.getElementById("chat-close-btn");
+    if (closeBtn) {
+      closeBtn.setAttribute("title", cb.closeLabel);
+      closeBtn.setAttribute("aria-label", cb.closeLabel);
+    }
+    const sendBtn = document.getElementById("chat-send-btn");
+    if (sendBtn) sendBtn.setAttribute("aria-label", cb.sendLabel);
+
+    const promptsEl = document.getElementById("chat-quick-prompts");
+    if (promptsEl && Array.isArray(cb.quickPrompts)) {
+      promptsEl.innerHTML = cb.quickPrompts
+        .map((q) => `<button type="button" class="chat-chip">${escapeHtml(q)}</button>`)
+        .join("");
+
+      promptsEl.querySelectorAll(".chat-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const text = chip.textContent?.trim();
+          if (text) submitChatMessage(text);
+        });
+      });
+    }
+
+    if (chatInitialized) {
+      const messagesEl = document.getElementById("chat-messages");
+      if (messagesEl && messagesEl.children.length === 1 && messagesEl.firstElementChild?.dataset?.welcome === "1") {
+        messagesEl.firstElementChild.textContent = cb.welcome;
+      }
+    }
+  }
+
+  function appendChatMessage(role, text, options = {}) {
+    const messagesEl = document.getElementById("chat-messages");
+    if (!messagesEl) return null;
+
+    const msgEl = document.createElement("div");
+    msgEl.className = `chat-msg ${role === "user" ? "chat-msg-user" : "chat-msg-bot"}`;
+    if (options.thinking) msgEl.classList.add("chat-msg-thinking");
+    if (options.welcome) msgEl.dataset.welcome = "1";
+    msgEl.textContent = text;
+    messagesEl.appendChild(msgEl);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return msgEl;
+  }
+
+  function getLocalAssistantReply(query, lang) {
+    const q = query.toLowerCase();
+    const isTr = lang === "tr";
+
+    if (/odya|presales|satış öncesi|irisity|rfp|rfi|poc|donanım|sizing/.test(q)) {
+      return isTr
+        ? "Göktan, Ekim 2025'ten bu yana ODYA Teknoloji'de Junior Satış Öncesi Mühendisi (Presales) olarak çalışmaktadır. Irisity video analitik platformları için PoC kurulumlarına liderlik etmekte, GPU/CPU/RAM donanım boyutlandırması yapmakta ve kurumsal yapay zeka RFP/RFI teklifleri hazırlamaktadır."
+        : "Göktan has been working at ODYA Technology as a Junior Presales Engineer since October 2025. He leads Proof of Concept (PoC) deployments for Irisity's video analytics platforms, architects GPU/CPU/RAM hardware sizing, and prepares enterprise AI-driven RFP/RFI proposals.";
+    }
+
+    if (/proje|project|yolo|alpr|plaka|glaucoma|glokom|postax|teknofest|kaggle|liquid|blood|kan/.test(q)) {
+      return isTr
+        ? "Öne çıkan projeleri arasında YOLOv8 + SORT + OCR tabanlı Araç Plaka Tanıma (ALPR), ESP32-CAM ve Telegram API kullanan postaX Akıllı Posta Sistemi, TEKNOFEST 2024 Yarı Finalist (90 puan) afet yönetimi yazılımı, Kaggle'da YOLOv11 Liquid Level veri seti, PyTorch/Grad-CAM Glokom Tespiti ve SHAP tabanlı Kan Hücresi Anomali Tespiti yer almaktadır."
+        : "His key projects include YOLOv8 + SORT + OCR Vehicle License Plate Recognition (ALPR), postaX Smart Mail System (ESP32-CAM & Telegram API), TEKNOFEST 2024 Semi-Finalist (90 pts) disaster management software, a YOLOv11 Liquid Level Dataset on Kaggle, Glaucoma Detection (PyTorch & Grad-CAM), and a Blood Cell Anomaly Detection pipeline (SHAP).";
+    }
+
+    if (/teknoloji|yetenek|skill|stack|dil|python|pytorch|tensorflow|opencv|llm/.test(q)) {
+      return isTr
+        ? "Programlama dilleri: Python, Java, R, SQL (temel düzeyde Swift ve Kotlin). Yapay zeka & bilgisayarlı görü tarafında TensorFlow, PyTorch, OpenCV, YOLOv8/v11, LLM'ler, Prompt Mühendisliği, Grad-CAM ve SHAP; Presales tarafında ise PoC, GPU/CPU/RAM donanım boyutlandırma, RFP/RFI ve Irisity video analitik platformlarında deneyimlidir."
+        : "Programming languages: Python, Java, R, SQL (plus basic Swift & Kotlin). For AI & Computer Vision he uses TensorFlow, PyTorch, OpenCV, YOLOv8/v11, LLMs, Prompt Engineering, Grad-CAM, and SHAP; for Presales he specializes in PoC deployments, GPU/CPU/RAM hardware sizing, RFP/RFI, and Irisity video analytics.";
+    }
+
+    if (/ayvos|outlier|staj|intern|deneyim|experience|eğitim|education|giresun|gpa|sertifika|certificate/.test(q)) {
+      return isTr
+        ? "Giresun Üniversitesi Bilgisayar Mühendisliği mezunudur (GPA: 3.28/4.00). ODYA Teknoloji'nin yanı sıra Ayvos Bilgi Teknolojileri'nde YZ ve Görüntü İşleme Stajyeri (YOLOv8, OpenCV, TensorFlow), Outlier'da Freelance Yapay Zeka Eğitmeni ve Okul Destek Derneği'nde gönüllü eğitmen olarak görev almıştır."
+        : "He holds a B.Sc. in Computer Engineering from Giresun University (GPA: 3.28/4.00). Alongside ODYA Technology, he worked as an AI & Image Processing Intern at Ayvos (YOLOv8, OpenCV, TensorFlow), Freelance AI Trainer at Outlier, and Volunteer Educator at Okul Destek Derneği.";
+    }
+
+    if (/iletişim|contact|mail|email|linkedin|github|medium/.test(q)) {
+      return isTr
+        ? "Göktan'a 34goktan60@gmail.com e-posta adresinden, sayfadaki iletişim formundan veya LinkedIn (/in/goktani), GitHub (@goktani), Kaggle (/goktani) ve Medium (@goktani) profilleri üzerinden ulaşabilirsiniz."
+        : "You can reach Göktan via email at 34goktan60@gmail.com, through the contact form on this page, or via LinkedIn (/in/goktani), GitHub (@goktani), Kaggle (/goktani), and Medium (@goktani).";
+    }
+
+    return isTr
+      ? "Göktan İren, ODYA Teknoloji'de Junior Satış Öncesi Mühendisi (Presales) olarak çalışan bir Bilgisayar Mühendisidir. ODYA'daki PoC/donanım boyutlandırma çalışmaları, Bilgisayarlı Görü projeleri (YOLOv8/v11, PyTorch), teknik yetenekleri veya iletişim bilgileri hakkında soru sorabilirsiniz."
+      : "Göktan İren is a Computer Engineer working as a Junior Presales Engineer at ODYA Technology. You can ask about his PoC and hardware sizing work at ODYA, his Computer Vision projects (YOLOv8/v11, PyTorch), his tech stack, or how to contact him.";
+  }
+
+  async function submitChatMessage(rawText) {
+    const text = (rawText || "").trim();
+    if (!text) return;
+
+    const cb = DATA[currentLang].chatbot;
+    const inputEl = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("chat-send-btn");
+
+    appendChatMessage("user", text);
+    if (inputEl) inputEl.value = "";
+    if (sendBtn) sendBtn.disabled = true;
+
+    const thinkingBubble = appendChatMessage("bot", cb.thinking, { thinking: true });
+    const workerUrl = (DATA.config.chatbotWorkerUrl || "").trim();
+
+    try {
+      let replyText = "";
+      if (workerUrl) {
+        const res = await fetch(workerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            lang: currentLang,
+            previousInteractionId
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 429) {
+          replyText = cb.rateLimit;
+        } else if (!res.ok || !data.reply) {
+          throw new Error(data.error || "Worker error");
+        } else {
+          replyText = data.reply;
+          if (data.interactionId) previousInteractionId = data.interactionId;
+        }
+      } else {
+        await new Promise((r) => setTimeout(r, 220));
+        replyText = getLocalAssistantReply(text, currentLang);
+      }
+
+      if (thinkingBubble) {
+        thinkingBubble.classList.remove("chat-msg-thinking");
+        thinkingBubble.textContent = replyText;
+      }
+    } catch (err) {
+      if (thinkingBubble) {
+        thinkingBubble.classList.remove("chat-msg-thinking");
+        thinkingBubble.textContent = cb.errorGeneric;
+      }
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
+      const messagesEl = document.getElementById("chat-messages");
+      if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  }
+
+  function initChatbot() {
+    const fab = document.getElementById("chat-fab");
+    const panel = document.getElementById("chat-panel");
+    const closeBtn = document.getElementById("chat-close-btn");
+    const resetBtn = document.getElementById("chat-reset-btn");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("chat-input");
+    const messagesEl = document.getElementById("chat-messages");
+    if (!fab || !panel || !form || !input || !messagesEl) return;
+
+    function setOpen(open) {
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-hidden", String(!open));
+      fab.setAttribute("aria-expanded", String(open));
+      if (open) {
+        setTimeout(() => input.focus(), 120);
+      }
+    }
+
+    function resetConversation() {
+      previousInteractionId = null;
+      messagesEl.innerHTML = "";
+      appendChatMessage("bot", DATA[currentLang].chatbot.welcome, { welcome: true });
+    }
+
+    fab.addEventListener("click", () => {
+      setOpen(!panel.classList.contains("is-open"));
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => setOpen(false));
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", resetConversation);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel.classList.contains("is-open")) {
+        setOpen(false);
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitChatMessage(input.value);
+    });
+
+    resetConversation();
+    chatInitialized = true;
+    renderChatbotLanguage();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const yearEl = document.getElementById("footer-year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -578,6 +793,7 @@
     initActiveNavObserver();
     initCopyEmail();
     initContactForm();
+    initChatbot();
     loadGitHubRepos();
   });
 })();

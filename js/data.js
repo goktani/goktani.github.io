@@ -10,6 +10,9 @@ window.PORTFOLIO_DATA = {
     // Ücretsiz Web3Forms anahtarınızı buraya eklerseniz form doğrudan e-posta gönderir.
     // Boş bırakıldığında ziyaretçinin e-posta uygulamasında hazır dolu taslak açılır.
     web3formsAccessKey: "",
+    // Cloudflare Worker adresinizi buraya eklediğinizde canlı Gemini AI sohbeti aktif olur.
+    // Boş bırakıldığında yerleşik hızlı asistan modu çalışır.
+    chatbotWorkerUrl: "https://goktani.34goktan60.workers.dev/",
     cvPaths: {
       tr: "assets/cv/Goktan-Iren-CV-TR.pdf",
       en: "assets/cv/Goktan-Iren-CV-EN.pdf"
@@ -336,6 +339,27 @@ window.PORTFOLIO_DATA = {
     footer: {
       rights: "Tüm hakları saklıdır.",
       builtWith: "GitHub Pages üzerinde barındırılmak üzere saf HTML, CSS ve JavaScript ile geliştirildi."
+    },
+    chatbot: {
+      fabLabel: "AI Asistan",
+      title: "Göktan AI Asistan",
+      subtitleLive: "Gemini AI ile güçlendirildi",
+      subtitleLocal: "Hızlı Önizleme Modu · Gemini API'ye Hazır",
+      welcome:
+        "Merhaba! Ben Göktan İren'in portföy asistanıyım. ODYA Teknoloji'deki Presales deneyimi, Bilgisayarlı Görü projeleri veya teknik yetkinlikleri hakkında sorular sorabilirsiniz.",
+      placeholder: "Göktan hakkında bir soru sorun...",
+      sendLabel: "Gönder",
+      resetLabel: "Sohbeti Sıfırla",
+      closeLabel: "Kapat",
+      thinking: "Yanıt hazırlanıyor...",
+      errorGeneric:
+        "Şu anda bağlantı kurulamadı. Dilerseniz 34goktan60@gmail.com adresinden doğrudan ulaşabilirsiniz.",
+      rateLimit: "Çok fazla istek gönderildi. Lütfen 1 dakika sonra tekrar deneyin.",
+      quickPrompts: [
+        "ODYA'daki Presales rolü nedir?",
+        "Bilgisayarlı görü projeleri neler?",
+        "Hangi teknolojileri kullanıyor?"
+      ]
     }
   },
 
@@ -653,6 +677,27 @@ window.PORTFOLIO_DATA = {
     footer: {
       rights: "All rights reserved.",
       builtWith: "Built with clean HTML, CSS, and Vanilla JavaScript for GitHub Pages."
+    },
+    chatbot: {
+      fabLabel: "Ask AI",
+      title: "Göktan AI Assistant",
+      subtitleLive: "Powered by Gemini AI",
+      subtitleLocal: "Quick Preview Mode · Gemini API Ready",
+      welcome:
+        "Hi! I'm Göktan İren's portfolio assistant. Feel free to ask about his Presales Engineering experience at ODYA, Computer Vision projects, or technical stack.",
+      placeholder: "Ask anything about Göktan...",
+      sendLabel: "Send",
+      resetLabel: "Reset Chat",
+      closeLabel: "Close",
+      thinking: "Thinking...",
+      errorGeneric:
+        "Unable to connect right now. You can reach Göktan directly at 34goktan60@gmail.com.",
+      rateLimit: "Too many requests. Please try again in a minute.",
+      quickPrompts: [
+        "What is his Presales role?",
+        "Computer Vision projects?",
+        "What is his tech stack?"
+      ]
     }
   }
 };
